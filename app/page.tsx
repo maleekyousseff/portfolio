@@ -1,12 +1,13 @@
 "use client";
 
+import Image from 'next/image';
 import { useState, useEffect, useCallback } from 'react';
-import { ArrowUpRight, ArrowRight, Mail, Plus, Search, Heart, Play, ShoppingBag, MapPin, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Mail, Plus, Search, ShoppingBag, MapPin, ChevronLeft, ChevronRight } from 'lucide-react';
 
-// =================== FRAMES — NOW BIG ===================
+// =================== FRAMES ===================
 
 const DesktopFrame = ({ children }: { children: React.ReactNode }) => (
-  <div className="w-full max-w-[580px] aspect-[16/10] rounded-xl shadow-2xl overflow-hidden flex flex-col shrink-0" style={{ background: '#FFFFFF' }}>
+  <div className="w-full max-w-[min(100%,720px)] aspect-[16/10] rounded-xl shadow-2xl overflow-hidden flex flex-col shrink-0" style={{ background: '#FFFFFF' }}>
     <div className="flex items-center gap-1.5 px-3 py-2 border-b shrink-0" style={{ borderColor: '#F0F0F0' }}>
       <div className="w-2.5 h-2.5 rounded-full" style={{ background: '#FF5F57' }} />
       <div className="w-2.5 h-2.5 rounded-full" style={{ background: '#FEBC2E' }} />
@@ -103,7 +104,7 @@ const HawaScreens = ({ color, accent }: { color: string; accent: string }) => [
         <div className="grid grid-cols-3 gap-1.5">
           <div className="h-7 rounded text-[10px] flex items-center justify-center" style={{ background: '#FFFFFF20', color: '#FFFFFF' }}>Instagram</div>
           <div className="h-7 rounded text-[10px] flex items-center justify-center" style={{ background: '#FFFFFF20', color: '#FFFFFF' }}>Are.na</div>
-          <div className="h-7 rounded text-[10px] flex items-center justify-center" style={{ background: '#FFFFFF20', color: '#FFFFFF' }}>Linkedin</div>
+          <div className="h-7 rounded text-[10px] flex items-center justify-center" style={{ background: '#FFFFFF20', color: '#FFFFFF' }}>LinkedIn</div>
         </div>
       </div>
     </div>
@@ -383,223 +384,56 @@ const AtlasScreens = ({ color, accent }: { color: string; accent: string }) => [
   </DesktopFrame>,
 ];
 
-const LumenScreens = ({ color, accent }: { color: string; accent: string }) => [
-  <MobileFrame key="l1">
-    <div className="p-3 h-full flex flex-col gap-3" style={{ background: '#0A0A0A' }}>
-      <div className="flex justify-between items-center">
-        <div className="font-display text-base font-bold" style={{ color: '#FFFFFF' }}>Lumen</div>
-        <div className="w-7 h-7 rounded-full" style={{ background: color }} />
+/** Lumen — Wayzello product screens */
+const LumenScreens = (_: { color: string; accent: string }) => {
+  const slides: { key: string; src: string; alt: string }[] = [
+    { key: 'wz-w2', src: '/Wayzello%20Maleek/wiz2.png', alt: 'Wayzello — marketing landing' },
+    { key: 'wz-w1', src: '/Wayzello%20Maleek/wiz1.png', alt: 'Wayzello — workspace overview' },
+    { key: 'wz-bd', src: '/Wayzello%20Maleek/board.png', alt: 'Wayzello — board view' },
+    { key: 'wz-ed', src: '/Wayzello%20Maleek/edit.png', alt: 'Wayzello — task detail' },
+  ];
+  return slides.map(({ key, src, alt }, i) => (
+    <DesktopFrame key={key}>
+      <div className="relative h-full w-full">
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          className="object-cover object-top"
+          sizes="(max-width: 768px) 100vw, 720px"
+          quality={100}
+          priority={i === 0}
+        />
       </div>
-      <div className="mt-2">
-        <div className="text-[9px] uppercase tracking-widest" style={{ color: '#FFFFFF80' }}>Total Balance</div>
-        <div className="font-display text-2xl font-medium mt-1" style={{ color: '#FFFFFF' }}>€12,847.50</div>
-      </div>
-      <div className="grid grid-cols-2 gap-2 mt-1">
-        <div className="h-9 rounded-md flex items-center justify-center text-xs text-white" style={{ background: color }}>Send</div>
-        <div className="h-9 rounded-md flex items-center justify-center text-xs" style={{ background: '#FFFFFF15', color: '#FFFFFF' }}>Add</div>
-      </div>
-      <div className="text-[9px] uppercase tracking-widest mt-1" style={{ color: '#FFFFFF80' }}>Recent Transactions</div>
-      <div className="space-y-2">
-        {[{ l: 'Spotify', a: '-€9.99', s: 'Yesterday' }, { l: 'Carrefour', a: '-€42.30', s: 'Mar 18' }, { l: 'Salary · ACME', a: '+€3,200', s: 'Mar 15' }, { l: 'Uber Eats', a: '-€12.40', s: 'Mar 14' }].map(t => (
-          <div key={t.l} className="flex justify-between items-center">
-            <div>
-              <div className="text-xs" style={{ color: '#FFFFFF' }}>{t.l}</div>
-              <div className="text-[9px]" style={{ color: '#FFFFFF60' }}>{t.s}</div>
-            </div>
-            <div className="text-xs font-bold" style={{ color: t.a.startsWith('+') ? accent : '#FFFFFFB0' }}>{t.a}</div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </MobileFrame>,
-  <MobileFrame key="l2">
-    <div className="p-3 h-full flex flex-col gap-2" style={{ background: '#FAFAFA' }}>
-      <div className="text-[9px] uppercase tracking-widest" style={{ color: '#737373' }}>SEND TO</div>
-      <div className="h-9 rounded-md flex items-center px-2 gap-2" style={{ background: '#FFFFFF', border: '1px solid #E5E5E5' }}>
-        <Search size={12} style={{ color: '#737373' }} />
-        <div className="text-[10px]" style={{ color: '#737373' }}>Search contacts</div>
-      </div>
-      <div className="text-[9px] uppercase tracking-widest mt-2" style={{ color: '#737373' }}>RECENT</div>
-      <div className="space-y-1.5">
-        {['Sarah Lindqvist', 'Marco Pellegrini', 'Theo Reyes', 'Iris Watanabe', 'David Chen'].map((n, i) => (
-          <div key={n} className="flex items-center gap-2 p-1.5 rounded" style={{ background: i === 0 ? '#FFFFFF' : 'transparent' }}>
-            <div className="w-7 h-7 rounded-full" style={{ background: i % 2 === 0 ? color : accent }} />
-            <div className="flex-1">
-              <div className="text-[10px] font-bold" style={{ color: '#0A0A0A' }}>{n}</div>
-              <div className="text-[8px]" style={{ color: '#737373' }}>@{n.toLowerCase().split(' ')[0]}</div>
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="mt-auto h-10 rounded-md flex items-center justify-center text-xs text-white" style={{ background: color }}>Continue →</div>
-    </div>
-  </MobileFrame>,
-  <MobileFrame key="l3">
-    <div className="p-3 h-full flex flex-col" style={{ background: '#FFFFFF' }}>
-      <div className="text-[9px] uppercase tracking-widest" style={{ color: '#737373' }}>SPENDING · MARCH</div>
-      <div className="font-display text-xl font-bold mt-1" style={{ color: '#0A0A0A' }}>€2,140</div>
-      <div className="aspect-square rounded-full relative my-3 mx-auto" style={{ width: '70%', background: `conic-gradient(${color} 0% 35%, ${accent} 35% 60%, #1A1A1A 60% 80%, #E5E5E5 80% 100%)` }}>
-        <div className="absolute inset-3 rounded-full flex flex-col items-center justify-center" style={{ background: '#FFFFFF' }}>
-          <div className="text-[9px]" style={{ color: '#737373' }}>53%</div>
-          <div className="text-sm font-bold" style={{ color: '#0A0A0A' }}>used</div>
-        </div>
-      </div>
-      <div className="space-y-1.5 mt-auto">
-        {[{ c: color, l: 'Food', v: '€840' }, { c: accent, l: 'Travel', v: '€520' }, { c: '#1A1A1A', l: 'Bills', v: '€480' }, { c: '#E5E5E5', l: 'Other', v: '€300' }].map(s => (
-          <div key={s.l} className="flex items-center gap-2 text-[10px]">
-            <div className="w-2 h-2 rounded-full" style={{ background: s.c }} />
-            <span style={{ color: '#0A0A0A' }}>{s.l}</span>
-            <span className="ml-auto font-bold" style={{ color: '#737373' }}>{s.v}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  </MobileFrame>,
-  <MobileFrame key="l4">
-    <div className="p-3 h-full flex flex-col" style={{ background: '#FAFAFA' }}>
-      <div className="text-[9px] uppercase tracking-widest" style={{ color: '#737373' }}>YOUR CARDS</div>
-      <div className="aspect-[16/10] rounded-lg mt-2 p-3 flex flex-col justify-between" style={{ background: `linear-gradient(135deg, #0A0A0A, ${color})` }}>
-        <div className="flex justify-between">
-          <div className="text-[10px] font-bold" style={{ color: '#FFFFFF' }}>LUMEN</div>
-          <div className="text-[10px]" style={{ color: '#FFFFFFA0' }}>VISA</div>
-        </div>
-        <div>
-          <div className="text-[10px] tracking-widest" style={{ color: '#FFFFFF' }}>•••• •••• •••• 4521</div>
-          <div className="flex justify-between mt-1">
-            <div className="text-[8px]" style={{ color: '#FFFFFFA0' }}>SARAH L.</div>
-            <div className="text-[8px]" style={{ color: '#FFFFFFA0' }}>12/27</div>
-          </div>
-        </div>
-      </div>
-      <div className="text-[9px] uppercase tracking-widest mt-3" style={{ color: '#737373' }}>QUICK ACTIONS</div>
-      <div className="grid grid-cols-2 gap-1.5 mt-2">
-        {['❄️ Freeze', '⚙️ Limits', '🔐 PIN', '🔄 Replace'].map(a => (
-          <div key={a} className="h-8 rounded flex items-center justify-center text-[10px]" style={{ background: '#FFFFFF', color: '#0A0A0A' }}>{a}</div>
-        ))}
-      </div>
-    </div>
-  </MobileFrame>,
-  <MobileFrame key="l5">
-    <div className="p-3 h-full flex flex-col gap-2" style={{ background: '#FFFFFF' }}>
-      <div className="text-[9px] uppercase tracking-widest" style={{ color: '#737373' }}>SAVING GOALS</div>
-      {[{ n: 'New laptop', p: 0.7, t: '€1,400 / €2,000' }, { n: 'Tokyo trip', p: 0.4, t: '€800 / €2,000' }, { n: 'Emergency fund', p: 0.85, t: '€4,250 / €5,000' }].map(g => (
-        <div key={g.n} className="rounded-md p-2.5" style={{ background: '#FAFAFA' }}>
-          <div className="flex justify-between text-[10px] mb-1.5">
-            <span className="font-bold" style={{ color: '#0A0A0A' }}>{g.n}</span>
-            <span style={{ color: '#737373' }}>{Math.round(g.p * 100)}%</span>
-          </div>
-          <div className="h-1.5 rounded-full" style={{ background: '#E5E5E5' }}>
-            <div className="h-full rounded-full" style={{ width: `${g.p * 100}%`, background: color }} />
-          </div>
-          <div className="text-[9px] mt-1" style={{ color: '#737373' }}>{g.t}</div>
-        </div>
-      ))}
-      <div className="mt-auto h-9 rounded-md flex items-center justify-center text-xs text-white" style={{ background: color }}>+ New goal</div>
-    </div>
-  </MobileFrame>,
-];
+    </DesktopFrame>
+  ));
+};
 
-const NocturneScreens = ({ color, accent }: { color: string; accent: string }) => [
-  <MobileFrame key="n1">
-    <div className="p-3 h-full flex flex-col gap-2" style={{ background: color }}>
-      <div className="text-[9px] uppercase tracking-widest" style={{ color: '#FFFFFFB0' }}>GOOD EVENING</div>
-      <div className="font-display text-base font-medium" style={{ color: '#FFFFFF' }}>Late night picks</div>
-      <div className="grid grid-cols-2 gap-2 mt-1">
-        {[`linear-gradient(135deg, ${accent}, ${color})`, `linear-gradient(135deg, #EC4899, ${color})`, `linear-gradient(135deg, ${color}, #1E40AF)`, `linear-gradient(135deg, #F472B6, ${accent})`].map((bg, i) => (
-          <div key={i} className="aspect-square rounded-md" style={{ background: bg }} />
-        ))}
+/** Voyverse — real Figma exports (the only real project for now) */
+const VoyverseScreens = (_: { color: string; accent: string }) => {
+  const slides: { key: string; src: string; alt: string; unoptimized?: boolean }[] = [
+    { key: 'vv-svg', src: '/projet2/LANDING%20PAGE%20VERSION%201.svg', alt: 'Voyverse — landing (vector)', unoptimized: true },
+    { key: 'vv-lp', src: '/projet2/landing%20page.png', alt: 'Voyverse — landing' },
+    { key: 'vv-sv', src: '/projet2/service.png', alt: 'Voyverse — services section' },
+    { key: 'vv-te', src: '/projet2/testomon.png', alt: 'Voyverse — testimonials' },
+  ];
+  return slides.map(({ key, src, alt, unoptimized }) => (
+    <DesktopFrame key={key}>
+      <div className="relative h-full w-full">
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          className="object-cover object-top"
+          sizes="(max-width: 768px) 100vw, 720px"
+          quality={100}
+          priority={key === 'vv-svg'}
+          unoptimized={unoptimized}
+        />
       </div>
-      <div className="text-[9px] uppercase tracking-widest mt-2" style={{ color: '#FFFFFFB0' }}>RECENTLY PLAYED</div>
-      <div className="space-y-1.5">
-        {[{ a: 'M83', t: 'Hurry Up, We\'re Dreaming' }, { a: 'Phoebe Bridgers', t: 'Punisher' }, { a: 'Rosalía', t: 'MOTOMAMI' }].map(t => (
-          <div key={t.t} className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded" style={{ background: `linear-gradient(135deg, ${accent}, ${color})` }} />
-            <div className="flex-1">
-              <div className="text-[10px] font-bold" style={{ color: '#FFFFFF' }}>{t.t}</div>
-              <div className="text-[9px]" style={{ color: '#FFFFFFB0' }}>{t.a}</div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </MobileFrame>,
-  <MobileFrame key="n2">
-    <div className="p-3 h-full flex flex-col gap-2" style={{ background: color, color: '#FFFFFF' }}>
-      <div className="text-[9px] uppercase tracking-widest" style={{ color: '#FFFFFFB0' }}>NOW PLAYING</div>
-      <div className="aspect-square rounded-md mt-1" style={{ background: `linear-gradient(135deg, ${accent}, ${color})` }} />
-      <div>
-        <div className="font-display text-base font-medium">Midnight City</div>
-        <div className="text-[10px]" style={{ color: '#FFFFFFB0' }}>M83 · Hurry Up, We&apos;re Dreaming</div>
-      </div>
-      <div className="h-1 rounded-full" style={{ background: '#FFFFFF40' }}>
-        <div className="h-full w-1/2 rounded-full" style={{ background: '#FFFFFF' }} />
-      </div>
-      <div className="flex justify-between text-[9px]" style={{ color: '#FFFFFFB0' }}>
-        <span>2:14</span><span>4:33</span>
-      </div>
-      <div className="flex justify-around items-center mt-auto">
-        <div className="w-3 h-3 rounded-full" style={{ background: '#FFFFFF60' }} />
-        <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ background: '#FFFFFF' }}>
-          <Play size={18} fill="#0A0A0A" style={{ color: '#0A0A0A' }} />
-        </div>
-        <div className="w-3 h-3 rounded-full" style={{ background: '#FFFFFF60' }} />
-      </div>
-    </div>
-  </MobileFrame>,
-  <MobileFrame key="n3">
-    <div className="p-3 h-full flex flex-col" style={{ background: '#FFFFFF' }}>
-      <div className="text-[9px] uppercase tracking-widest" style={{ color }}>SEARCH</div>
-      <div className="h-9 rounded-md flex items-center px-2 gap-2 mt-1" style={{ background: '#FAFAFA' }}>
-        <Search size={12} style={{ color: '#737373' }} />
-        <div className="text-[10px]" style={{ color: '#737373' }}>Songs, artists, moods</div>
-      </div>
-      <div className="text-[9px] uppercase tracking-widest mt-3" style={{ color: '#737373' }}>BROWSE BY MOOD</div>
-      <div className="grid grid-cols-2 gap-1.5 mt-2 flex-1">
-        {[{ l: 'Late Night', c: color }, { l: 'Focus', c: '#1E40AF' }, { l: 'Workout', c: '#EC4899' }, { l: 'Calm', c: accent }, { l: 'Drive', c: '#F59E0B' }, { l: 'Sleep', c: '#0A0A0A' }].map(m => (
-          <div key={m.l} className="aspect-[3/2] rounded-md p-2 flex items-end" style={{ background: m.c }}>
-            <div className="text-xs font-bold" style={{ color: '#FFFFFF' }}>{m.l}</div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </MobileFrame>,
-  <MobileFrame key="n4">
-    <div className="p-3 h-full flex flex-col" style={{ background: '#FFFFFF' }}>
-      <div className="aspect-square rounded-md" style={{ background: `linear-gradient(135deg, ${color}, ${accent})` }} />
-      <div className="font-display text-base font-medium mt-2" style={{ color: '#0A0A0A' }}>Hurry Up</div>
-      <div className="text-[10px]" style={{ color: '#737373' }}>M83 · 2011 · 22 songs</div>
-      <div className="space-y-1 mt-3 flex-1">
-        {[{ n: '1. Intro', d: '1:09' }, { n: '2. Midnight City', d: '4:33' }, { n: '3. Reunion', d: '3:36' }, { n: '4. Where the Boats Go', d: '2:48' }, { n: '5. Wait', d: '5:38' }].map(t => (
-          <div key={t.n} className="flex justify-between text-[10px] py-1">
-            <span style={{ color: '#0A0A0A' }}>{t.n}</span>
-            <span style={{ color: '#737373' }}>{t.d}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  </MobileFrame>,
-  <MobileFrame key="n5">
-    <div className="p-3 h-full flex flex-col gap-2" style={{ background: '#FFFFFF' }}>
-      <div className="text-[9px] uppercase tracking-widest" style={{ color: '#737373' }}>YOUR LIBRARY</div>
-      <div className="flex gap-1.5 mt-1">
-        <div className="text-[9px] px-2 py-1 rounded-full text-white" style={{ background: color }}>Playlists</div>
-        <div className="text-[9px] px-2 py-1 rounded-full" style={{ background: '#F0F0F0', color: '#0A0A0A' }}>Albums</div>
-        <div className="text-[9px] px-2 py-1 rounded-full" style={{ background: '#F0F0F0', color: '#0A0A0A' }}>Artists</div>
-      </div>
-      <div className="space-y-2 mt-2 flex-1">
-        {[{ n: 'Late Night Drive', s: '47 songs', c: color }, { n: 'Focus Flow', s: '32 songs', c: '#1E40AF' }, { n: 'Sunday Coffee', s: '28 songs', c: '#F59E0B' }, { n: 'Rainy Day', s: '54 songs', c: accent }].map(p => (
-          <div key={p.n} className="flex items-center gap-2.5">
-            <div className="w-11 h-11 rounded-md" style={{ background: p.c }} />
-            <div className="flex-1">
-              <div className="text-[10px] font-bold" style={{ color: '#0A0A0A' }}>{p.n}</div>
-              <div className="text-[9px]" style={{ color: '#737373' }}>Playlist · {p.s}</div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </MobileFrame>,
-];
+    </DesktopFrame>
+  ));
+};
 
 const VerbaScreens = ({ color, accent }: { color: string; accent: string }) => [
   <MobileFrame key="v1">
@@ -621,7 +455,7 @@ const VerbaScreens = ({ color, accent }: { color: string; accent: string }) => [
       </div>
       <div className="text-[9px] uppercase tracking-widest mt-1" style={{ color: '#737373' }}>CONTINUE LEARNING</div>
       <div className="space-y-1.5">
-        {[{ u: 'Unit 3', t: 'Greetings', l: false }, { u: 'Unit 4', t: 'At the market', l: true }, { u: 'Unit 5', t: 'Past tense', l: true }].map((u, i) => (
+        {[{ u: 'Unit 3', t: 'Greetings', l: false }, { u: 'Unit 4', t: 'At the market', l: true }, { u: 'Unit 5', t: 'Past tense', l: true }].map(u => (
           <div key={u.u} className="flex items-center gap-2 p-2 rounded-md" style={{ background: !u.l ? '#FAFAFA' : 'transparent' }}>
             <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs text-white" style={{ background: !u.l ? color : '#D4D4D4' }}>
               {!u.l ? '▶' : '🔒'}
@@ -716,17 +550,16 @@ const VerbaScreens = ({ color, accent }: { color: string; accent: string }) => [
 
 // =================== PROJECT PANEL ===================
 
-function ProjectPanel({ screens, type, color }: { screens: React.ReactElement[]; type: 'mobile' | 'desktop'; color: string }) {
+function ProjectPanel({ screens, type, color: _color }: { screens: React.ReactElement[]; type: 'mobile' | 'desktop'; color: string }) {
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
   const total = screens.length;
 
-  // Panel height accommodates large screens with breathing room
-  const panelHeight = type === 'mobile' ? 580 : 420;
+  const panelHeight = type === 'mobile' ? 580 : 520;
 
   useEffect(() => {
     if (paused) return;
-    const id = setInterval(() => setIdx(p => (p + 1) % total), 2500);
+    const id = setInterval(() => setIdx(p => (p + 1) % total), 2800);
     return () => clearInterval(id);
   }, [paused, total]);
 
@@ -741,7 +574,6 @@ function ProjectPanel({ screens, type, color }: { screens: React.ReactElement[];
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {/* Panel container - bordered, contains everything */}
       <div
         className="relative overflow-hidden rounded-2xl"
         style={{
@@ -750,23 +582,23 @@ function ProjectPanel({ screens, type, color }: { screens: React.ReactElement[];
           border: '1px solid rgba(255, 255, 255, 0.1)',
         }}
       >
-        {/* Each screen rendered as absolute layer with crossfade */}
         {screens.map((s, i) => (
           <div
             key={i}
-            className="absolute inset-0 flex items-center justify-center p-8 transition-opacity duration-700 ease-in-out"
+            className={`absolute inset-0 flex transition-opacity duration-700 ease-in-out ${
+              type === 'desktop' ? 'items-stretch justify-center p-1 sm:p-2' : 'items-center justify-center p-8'
+            }`}
             style={{
               opacity: i === idx ? 1 : 0,
               pointerEvents: i === idx ? 'auto' : 'none',
             }}
           >
-            <div className="screen-frame">
+            <div className={`screen-frame ${type === 'desktop' ? '!w-full min-h-0 flex justify-center' : ''}`}>
               {s}
             </div>
           </div>
         ))}
 
-        {/* Arrow buttons */}
         <button onClick={prev} className="panel-arrow panel-arrow-left" aria-label="Previous">
           <ChevronLeft size={20} />
         </button>
@@ -774,13 +606,11 @@ function ProjectPanel({ screens, type, color }: { screens: React.ReactElement[];
           <ChevronRight size={20} />
         </button>
 
-        {/* Counter */}
-        <div className="absolute top-5 right-5 px-3 py-1.5 rounded-full font-mono text-xs z-30" style={{ background: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(10px)', color: '#FFFFFF' }}>
+        <div className="absolute top-5 right-5 px-3 py-1.5 rounded-full font-mono text-xs z-30 tracking-wider" style={{ background: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(10px)', color: '#FFFFFF' }}>
           {String(idx + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
         </div>
       </div>
 
-      {/* Dots BELOW the panel */}
       <div className="flex justify-center gap-2 mt-6">
         {screens.map((_, i) => (
           <button
@@ -798,12 +628,32 @@ function ProjectPanel({ screens, type, color }: { screens: React.ReactElement[];
 
 // =================== MAIN ===================
 
+type PortfolioProject = {
+  n: string;
+  year: string;
+  title: string;
+  client: string;
+  desc: string;
+  color: string;
+  accent: string;
+  screens: (args: { color: string; accent: string }) => React.ReactElement[];
+  type: 'mobile' | 'desktop';
+  featured?: boolean;
+};
+
 export default function Home() {
   const [time, setTime] = useState('');
   const [revealed, setRevealed] = useState<Set<string>>(new Set());
 
   useEffect(() => {
-    const tick = () => setTime(new Date().toLocaleTimeString('en-GB', { timeZone: 'Africa/Tunis', hour: '2-digit', minute: '2-digit' }));
+    const tick = () =>
+      setTime(
+        new Date().toLocaleTimeString('en-GB', {
+          timeZone: 'Africa/Tunis',
+          hour: '2-digit',
+          minute: '2-digit',
+        })
+      );
     tick();
     const i = setInterval(tick, 30000);
     return () => clearInterval(i);
@@ -818,12 +668,12 @@ export default function Home() {
     io.observe(el);
   }, []);
 
-  const projects = [
-    { n: '01', year: '2025', title: 'Lumen', client: 'Mobile Banking', desc: 'A complete redesign for a Series B fintech', color: '#1D4ED8', accent: '#93C5FD', screens: LumenScreens, type: 'mobile', featured: true },
-    { n: '02', year: '2024', title: 'Hawa Studio', client: 'Creative Agency', desc: 'Brand identity & website for an independent studio', color: '#DC2626', accent: '#FCA5A5', screens: HawaScreens, type: 'desktop' },
-    { n: '03', year: '2024', title: 'Olea', client: 'E-commerce', desc: 'A marketplace for Mediterranean producers', color: '#65A30D', accent: '#BEF264', screens: OleaScreens, type: 'desktop' },
-    { n: '04', year: '2023', title: 'Field Notes', client: 'Editorial', desc: 'A reading experience for long-form thought', color: '#D97706', accent: '#FCD34D', screens: FieldNotesScreens, type: 'desktop' },
-    { n: '05', year: '2023', title: 'Nocturne', client: 'Music Streaming', desc: 'Late-night listening, reimagined', color: '#7C3AED', accent: '#C4B5FD', screens: NocturneScreens, type: 'mobile' },
+  const projects: PortfolioProject[] = [
+    { n: '01', year: '2025', title: 'Voyverse', client: 'Marketing Site · Travel SaaS', desc: 'Landing, services, and testimonials — dark, considered product storytelling', color: '#7C3AED', accent: '#C4B5FD', screens: VoyverseScreens, type: 'desktop', featured: true },
+    { n: '02', year: '2025', title: 'Lumen', client: 'Wayzello · Collaboration', desc: 'Spaces, board view, and task detail for distributed teams', color: '#1D4ED8', accent: '#93C5FD', screens: LumenScreens, type: 'desktop' },
+    { n: '03', year: '2024', title: 'Hawa Studio', client: 'Creative Agency', desc: 'Brand identity & website for an independent studio', color: '#DC2626', accent: '#FCA5A5', screens: HawaScreens, type: 'desktop' },
+    { n: '04', year: '2024', title: 'Olea', client: 'E-commerce', desc: 'A marketplace for Mediterranean producers', color: '#65A30D', accent: '#BEF264', screens: OleaScreens, type: 'desktop' },
+    { n: '05', year: '2023', title: 'Field Notes', client: 'Editorial', desc: 'A reading experience for long-form thought', color: '#D97706', accent: '#FCD34D', screens: FieldNotesScreens, type: 'desktop' },
     { n: '06', year: '2023', title: 'Atlas', client: 'Travel SaaS', desc: 'Itineraries that actually work', color: '#0D9488', accent: '#5EEAD4', screens: AtlasScreens, type: 'desktop' },
     { n: '07', year: '2022', title: 'Verba', client: 'Language Learning', desc: 'Daily practice, designed to feel light', color: '#BE123C', accent: '#FECDD3', screens: VerbaScreens, type: 'mobile' },
   ];
@@ -874,7 +724,6 @@ export default function Home() {
         }
         .underline-grow:hover { background-size: 100% 1.5px; }
 
-        /* Screen scales when hovering inside the panel */
         .screen-frame {
           transform-origin: center center;
           transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
@@ -882,7 +731,7 @@ export default function Home() {
           align-items: center;
           justify-content: center;
         }
-        .screen-frame:hover { transform: scale(1.05); }
+        .screen-frame:hover { transform: scale(1.03); }
 
         .panel-arrow {
           position: absolute;
@@ -925,6 +774,42 @@ export default function Home() {
         .featured-tile { transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
         .featured-tile:hover { transform: translateY(-2px); }
 
+        /* Email toggle button */
+        .email-toggle {
+          width: 64px;
+          height: 64px;
+          transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .email-toggle:hover { width: 480px; }
+        .email-icon-default {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          opacity: 1;
+          transform: scale(1) rotate(0deg);
+          transition: opacity 0.3s, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .email-toggle:hover .email-icon-default {
+          opacity: 0;
+          transform: scale(0.4) rotate(-90deg);
+        }
+        .email-full {
+          opacity: 0;
+          transform: translateX(12px);
+          transition: opacity 0.5s 0.2s, transform 0.6s 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .email-toggle:hover .email-full {
+          opacity: 1;
+          transform: translateX(0);
+        }
+        @media (hover: none) {
+          .email-toggle { width: auto; padding: 0 28px; }
+          .email-icon-default { display: none; }
+          .email-full { opacity: 1; transform: none; }
+        }
+
         .global-noise::before {
           content: '';
           position: fixed;
@@ -943,7 +828,7 @@ export default function Home() {
         <nav className="sticky top-0 z-40 backdrop-blur-md border-b" style={{ borderColor: 'rgba(10,10,10,0.06)', background: 'rgba(250,250,246,0.85)' }}>
           <div className="max-w-[1400px] mx-auto px-6 lg:px-12 py-5 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="font-display text-base font-semibold">Value</div>
+              <div className="font-display text-base font-semibold">Malek Youssef</div>
               <div className="hidden md:flex items-center gap-2 px-2.5 py-1 rounded-full" style={{ background: 'rgba(16, 185, 129, 0.08)' }}>
                 <span className="relative flex w-1.5 h-1.5">
                   <span className="absolute inset-0 rounded-full pulse-dot" style={{ background: '#10B981' }} />
@@ -969,30 +854,28 @@ export default function Home() {
             <div className="grid lg:grid-cols-12 gap-8 items-end">
               <div className="lg:col-span-9">
                 <div className="rise font-mono text-xs uppercase tracking-wider mb-8" style={{ color: '#737373' }}>
-                  ◆ Independent Designer · Tunis · {time}
+                  ◆ Web Designer · Tunis · {time || '—'}
                 </div>
                 <h1 className="font-display font-medium leading-[0.92]" style={{ fontSize: 'clamp(2.5rem, 8vw, 8rem)' }}>
                   <div>
                     <span className="word-wrap"><span className="word" style={{ animationDelay: '0.1s' }}>Designing</span></span>{' '}
-                    <span className="word-wrap"><span className="word italic" style={{ animationDelay: '0.2s', fontWeight: 300 }}>brands</span></span>
+                    <span className="word-wrap"><span className="word" style={{ animationDelay: '0.2s' }}>the</span></span>{' '}
+                    <span className="word-wrap"><span className="word italic" style={{ animationDelay: '0.3s', fontWeight: 300 }}>vision.</span></span>
                   </div>
                   <div>
-                    <span className="word-wrap"><span className="word" style={{ animationDelay: '0.3s' }}>and</span></span>{' '}
-                    <span className="word-wrap"><span className="word" style={{ animationDelay: '0.4s' }}>products</span></span>{' '}
-                    <span className="word-wrap"><span className="word" style={{ animationDelay: '0.5s' }}>that</span></span>
+                    <span className="word-wrap"><span className="word" style={{ animationDelay: '0.4s' }}>Building</span></span>{' '}
+                    <span className="word-wrap"><span className="word" style={{ animationDelay: '0.5s' }}>the</span></span>{' '}
+                    <span className="word-wrap"><span className="word italic" style={{ animationDelay: '0.6s', fontWeight: 300 }}>experience.</span></span>
                   </div>
                   <div>
-                    <span className="word-wrap"><span className="word italic" style={{ animationDelay: '0.6s', fontWeight: 300 }}>look</span></span>{' '}
-                    <span className="word-wrap"><span className="word" style={{ animationDelay: '0.7s' }}>good</span></span>{' '}
-                    <span className="word-wrap"><span className="word" style={{ animationDelay: '0.8s' }}>and</span></span>{' '}
-                    <span className="word-wrap"><span className="word italic" style={{ animationDelay: '0.9s', fontWeight: 300 }}>work</span></span>{' '}
-                    <span className="word-wrap"><span className="word" style={{ animationDelay: '1.0s' }}>well.</span></span>
+                    <span className="word-wrap"><span className="word" style={{ animationDelay: '0.7s' }}>Shipping</span></span>{' '}
+                    <span className="word-wrap"><span className="word italic" style={{ animationDelay: '0.8s', fontWeight: 300 }}>the result.</span></span>
                   </div>
                 </h1>
               </div>
               <div className="rise lg:col-span-3 space-y-4" style={{ animationDelay: '1.2s' }}>
                 <p className="text-base leading-relaxed" style={{ color: '#404040' }}>
-                  I build interfaces end-to-end — from Figma file to production code. Currently focused on fintech, editorial, and tools.
+                  I design modern interfaces that feel <span style={{ color: '#0A0A0A' }}>a step ahead</span>. Clean systems, fresh patterns, and motion with intent — for products that should look like the future.
                 </p>
                 <a href="#work" className="link-group inline-flex items-center gap-1.5 text-sm font-medium pb-1 border-b border-current">
                   Selected work below<ArrowRight size={14} className="link-arrow" />
@@ -1020,7 +903,7 @@ export default function Home() {
           <div className="max-w-[1400px] mx-auto">
             <div className={`reveal ${revealed.has('work-header') ? 'visible' : ''} flex items-end justify-between mb-12`}>
               <div>
-                <div className="font-mono text-xs uppercase tracking-wider mb-3" style={{ color: '#737373' }}>◆ Selected Work · 2022–2025</div>
+                <div className="font-mono text-xs uppercase tracking-wider mb-3" style={{ color: '#737373' }}>◆ Selected Work · 2022—2025</div>
                 <h2 className="font-display text-3xl lg:text-5xl font-medium leading-tight">
                   Designs that <span className="italic font-light">ship</span>.
                 </h2>
@@ -1040,7 +923,6 @@ export default function Home() {
                     className={`reveal ${revealed.has(`proj-${idx}`) ? 'visible' : ''} ${isFeatured ? 'featured-tile' : 'project-tile'} group rounded-3xl overflow-hidden flex flex-col relative`}
                     style={{ background: p.color, color: '#FFFFFF', transitionDelay: `${idx * 0.06}s` }}>
 
-                    {/* Header */}
                     <a href="#" className="block px-8 lg:px-12 pt-8 lg:pt-10 pb-6">
                       <div className="flex justify-between items-start gap-6">
                         <div className="flex-1">
@@ -1058,7 +940,6 @@ export default function Home() {
                       </div>
                     </a>
 
-                    {/* Panel */}
                     <div className="flex-1 px-8 lg:px-12 pb-10 lg:pb-12 flex items-center justify-center">
                       <div className="w-full" style={{ maxWidth: p.type === 'mobile' ? '700px' : '900px' }}>
                         <ProjectPanel screens={screensList} type={p.type} color={p.color} />
@@ -1074,7 +955,7 @@ export default function Home() {
                 style={{ borderColor: 'rgba(10,10,10,0.15)', minHeight: '160px', transitionDelay: '0.5s' }}>
                 <div className="absolute inset-0 flex items-center justify-center gap-3">
                   <Plus size={20} />
-                  <span className="font-display text-xl lg:text-2xl font-medium">View 24 more projects in the archive</span>
+                  <span className="font-display text-xl lg:text-2xl font-medium">View more projects in the archive</span>
                   <ArrowRight size={20} className="link-arrow" />
                 </div>
               </a>
@@ -1115,20 +996,54 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ABOUT */}
+        <section id="about" className="relative px-6 lg:px-12 py-20 lg:py-28 border-t" style={{ borderColor: 'rgba(10,10,10,0.08)' }} ref={el => observe(el, 'about')}>
+          <div className={`reveal ${revealed.has('about') ? 'visible' : ''} max-w-[1400px] mx-auto`}>
+            <div className="grid lg:grid-cols-12 gap-10">
+              <div className="lg:col-span-3">
+                <div className="font-mono text-xs uppercase tracking-wider" style={{ color: '#737373' }}>◆ Approach</div>
+              </div>
+              <div className="lg:col-span-9">
+                <p className="font-display text-2xl lg:text-4xl font-medium leading-[1.25] mb-6">
+                  I work with <span className="italic font-light">founders</span> and <span className="italic font-light">product teams</span> who care about the gap between concept and shipped code — and I close it.
+                </p>
+                <p className="text-base lg:text-lg leading-relaxed max-w-2xl" style={{ color: '#404040' }}>
+                  Based in Tunis. Building modern web experiences with Figma, Next.js, and a bias toward shipping. Currently focused on fintech, editorial, and tools.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* CONTACT */}
         <section id="contact" className="relative px-6 lg:px-12 py-24 lg:py-40" style={{ background: '#0A0A0A', color: '#FAFAF6' }}>
           <div className="relative max-w-[1400px] mx-auto" ref={el => observe(el, 'contact')}>
             <div className={`reveal ${revealed.has('contact') ? 'visible' : ''}`}>
               <div className="font-mono text-xs uppercase tracking-wider mb-8 opacity-70">◆ Available for projects · 2026</div>
               <h2 className="font-display font-medium leading-[0.92] mb-14" style={{ fontSize: 'clamp(3rem, 12vw, 12rem)' }}>
-                Let&apos;s make<br /><span className="italic font-light">something good.</span>
+                Let&apos;s make<br /><span className="italic font-light">something stunning.</span>
               </h2>
-              <div className="flex flex-wrap gap-4 mb-16">
-                <a href="mailto:hello@value.design" className="link-group inline-flex items-center gap-3 px-7 py-4 rounded-full transition-all hover:gap-4" style={{ background: '#FAFAF6', color: '#0A0A0A' }}>
-                  <Mail size={18} /><span className="font-display text-base font-medium">hello@value.design</span><ArrowUpRight size={18} className="link-arrow" />
+              <div className="flex flex-wrap items-center gap-4 mb-16">
+                <a
+                  href="mailto:maleek.youssef2015@outlook.com"
+                  className="email-toggle group relative inline-flex items-center justify-center rounded-full overflow-hidden"
+                  style={{ background: '#FAFAF6', color: '#0A0A0A' }}
+                  aria-label="Send an email"
+                >
+                  <span className="email-icon-default">
+                    <Mail size={22} strokeWidth={1.8} />
+                  </span>
+                  <span className="email-full flex items-center gap-3 px-7">
+                    <Mail size={18} />
+                    <span className="font-display text-base font-medium whitespace-nowrap">
+                      maleek.youssef2015@outlook.com
+                    </span>
+                    <ArrowUpRight size={18} className="link-arrow" />
+                  </span>
                 </a>
                 <a href="#" className="inline-flex items-center gap-3 px-7 py-4 rounded-full border transition-colors hover:bg-white/5" style={{ borderColor: 'rgba(255,255,255,0.2)' }}>
-                  <span className="font-display text-base font-medium">Schedule a call</span>
+                  <span className="font-display text-base font-medium">LinkedIn</span>
+                  <ArrowUpRight size={16} className="link-arrow" />
                 </a>
               </div>
             </div>
@@ -1137,7 +1052,7 @@ export default function Home() {
 
         <footer className="relative px-6 lg:px-12 py-8" style={{ background: '#0A0A0A', color: '#FAFAF6', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
           <div className="max-w-[1400px] mx-auto flex flex-col md:flex-row gap-3 md:gap-0 justify-between items-center font-mono text-[10px] uppercase tracking-wider opacity-60">
-            <span>© 2026 Value · All rights reserved</span>
+            <span>© 2026 Malek Youssef · All rights reserved</span>
             <span>Designed in Figma · Built in Next.js</span>
             <span>Made in Tunis 🇹🇳</span>
           </div>
