@@ -49,10 +49,10 @@ const VoyverseScreens = (_: { color: string; accent: string }) => {
 
 const WayzelloScreens = (_: { color: string; accent: string }) => {
   const slides: { key: string; src: string; alt: string }[] = [
-    { key: 'wz-w2', src: '/Wayzello%20Maleek/wiz2.png', alt: 'Wayzello — marketing landing' },
-    { key: 'wz-w1', src: '/Wayzello%20Maleek/wiz1.png', alt: 'Wayzello — workspace overview' },
-    { key: 'wz-bd', src: '/Wayzello%20Maleek/board.png', alt: 'Wayzello — board view' },
-    { key: 'wz-ed', src: '/Wayzello%20Maleek/edit.png', alt: 'Wayzello — task detail' },
+    { key: 'wz-w2', src: '/Wayzello/wiz2.png', alt: 'Wayzello — marketing landing' },
+    { key: 'wz-w1', src: '/Wayzello/wiz1.png', alt: 'Wayzello — workspace overview' },
+    { key: 'wz-bd', src: '/Wayzello/board.png', alt: 'Wayzello — board view' },
+    { key: 'wz-ed', src: '/Wayzello/edit.png', alt: 'Wayzello — task detail' },
   ];
   return slides.map(({ key, src, alt }, i) => (
     <DesktopFrame key={key}>
