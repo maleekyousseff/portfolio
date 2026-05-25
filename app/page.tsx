@@ -1210,7 +1210,7 @@ export default function Home() {
                 Let&apos;s make<br /><span className="italic font-light">something stunning.</span>
               </h2>
               <div className="flex flex-wrap items-center gap-4 mb-16">
-                <a href="mailto:maleek.youssef2015@outlook.com" className="email-toggle group relative inline-flex items-center justify-center rounded-full overflow-hidden" style={{ background: '#FAFAF6', color: '#0A0A0A' }} aria-label="Send an email">
+                <a href="mailto:maleek.youssef2015@outlook.fr" className="email-toggle group relative inline-flex items-center justify-center rounded-full overflow-hidden" style={{ background: '#FAFAF6', color: '#0A0A0A' }} aria-label="Send an email">
                   <span className="email-icon-default"><Mail size={22} strokeWidth={1.8} /></span>
                   <span className="email-full flex items-center gap-3 px-7">
                     <Mail size={18} />
