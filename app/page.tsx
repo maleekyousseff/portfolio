@@ -1214,7 +1214,7 @@ export default function Home() {
                   <span className="email-icon-default"><Mail size={22} strokeWidth={1.8} /></span>
                   <span className="email-full flex items-center gap-3 px-7">
                     <Mail size={18} />
-                    <span className="font-display text-base font-medium whitespace-nowrap">maleek.youssef2015@outlook.com</span>
+                    <span className="font-display text-base font-medium whitespace-nowrap">maleek.youssef2015@outlook.fr</span>
                     <ArrowUpRight size={18} className="link-arrow" />
                   </span>
                 </a>
